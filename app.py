@@ -702,8 +702,9 @@ if st.session_state.video_data:
         if data["thumbnail"]:
             st.image(data["thumbnail"], use_container_width=True)
     with col2:
-        st.subheader(data["title"])
-        st.caption(f"Source / Uploader: {data['uploader']}")
+        st.caption("📋 Video Title (Copy karne ke liye right icon par click karein):")
+        st.code(data["title"], language=None)
+        st.caption(f"👤 Source / Uploader: {data['uploader']}")
 
     all_formats = data["formats"]
     if not all_formats:
