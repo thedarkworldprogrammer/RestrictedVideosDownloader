@@ -542,8 +542,15 @@ def extract_universal_formats(url, cookie_bytes=None):
                     "needs_merge": False
                 })
 
+            raw_title = info.get('title') or info.get('description') or "Extracted Video"
+            # Agar title generic "Video by username" ho aur description maujood ho, toh description ki pehli line uthayein
+            if "instagram.com" in url and info.get('description'):
+                first_line = info['description'].strip().split("\n")[0]
+                if first_line:
+                    raw_title = first_line[:120]
+
             return {
-                "title": info.get('title') or info.get('description', 'Instagram Video')[:60],
+                "title": raw_title.strip(),
                 "thumbnail": info.get('thumbnail'),
                 "uploader": info.get('uploader') or info.get('channel') or info.get('extractor_key', 'Web'),
                 "source_url": url,
